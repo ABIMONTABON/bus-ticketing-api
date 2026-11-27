@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { Public, Roles } from '../auth/decorators';
 import { Role } from '../auth/user-account.entity';
 import { CreateRouteDto, QueryRouteDto, UpdateRouteDto } from './route.dto';
@@ -26,5 +26,10 @@ export class RoutesController {
   @Roles(Role.ADMIN) @Patch(':id') // 4
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateRouteDto) {
     return this.routes.update(id, dto);
+  }
+
+  @Roles(Role.ADMIN) @Delete(':id') @HttpCode(204) // 5
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.routes.remove(id);
   }
 }

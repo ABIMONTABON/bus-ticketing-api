@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Like, Repository } from 'typeorm';
+import { isForeignKeyError } from '../common/db-errors'; // adjust to your real path
 import { CreateRouteDto, QueryRouteDto, UpdateRouteDto } from './route.dto';
 import { Route } from './route.entity';
 
@@ -37,5 +38,20 @@ export class RoutesService {
     const route = await this.findOne(id);
     Object.assign(route, dto);
     return this.repo.save(route);
+  }
+
+  async remove(id: number): Promise<void> {
+    const route = await this.findOne(id); // 404 stays outside the try block
+    try {
+      await this.repo.remove(route);
+    } catch (err) {
+      if (isForeignKeyError(err)) {
+        throw new ConflictException({
+          message: 'Route cannot be deleted.',
+          errors: [`Route ${id} is still referenced by other records.`],
+        });
+      }
+      throw err;
+    }
   }
 }
