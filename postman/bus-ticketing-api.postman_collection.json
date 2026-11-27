@@ -1,52 +1,18 @@
 {
   "info": {
+    "_postman_id": "a3337207-aa00-455d-bd6c-1e87ab74cc21",
     "name": "Bus Ticketing API - ITEC 116",
+    "description": "Run the folders top to bottom. Start the API first (npm run start:dev). Folder 0 logs in the seeded admin/operator accounts; later requests reuse the saved tokens and IDs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run the folders top to bottom. Start the API first (npm run start:dev). Folder 0 logs in the seeded admin/operator accounts; later requests reuse the saved tokens and IDs."
+    "_exporter_id": "60452323",
+    "_collection_link": "https://go.postman.co/collection/60452323-a3337207-aa00-455d-bd6c-1e87ab74cc21?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:3000/api/v1"
-    }
-  ],
   "item": [
     {
       "name": "0. Setup (login as seeded accounts)",
       "item": [
         {
           "name": "Login - Admin",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@busapp.test\",\n  \"password\": \"Admin@12345\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -58,11 +24,11 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Login - Operator",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -70,6 +36,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@busapp.test\",\n  \"password\": \"Admin@12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/auth/login",
               "host": [
@@ -79,20 +54,12 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"operator@busapp.test\",\n  \"password\": \"Operator@12345\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "Login - Operator",
           "event": [
             {
               "listen": "test",
@@ -104,7 +71,39 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"operator@busapp.test\",\n  \"password\": \"Operator@12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -113,38 +112,6 @@
       "item": [
         {
           "name": "A1 Register passenger",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "register"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"firstName\": \"Juan\",\n  \"lastName\": \"Dela Cruz\",\n  \"email\": \"juan@email.com\",\n  \"phoneNumber\": \"09171234567\",\n  \"password\": \"MyP@ssw0rd!\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "description": "Returns 409 if run twice - that is expected."
-          },
           "event": [
             {
               "listen": "test",
@@ -156,11 +123,11 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "A2 Login - Passenger",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -168,29 +135,31 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"juan@email.com\",\n  \"password\": \"MyP@ssw0rd!\"\n}",
+              "raw": "{\n  \"firstName\": \"Juan\",\n  \"lastName\": \"Dela Cruz\",\n  \"email\": \"juan@email.com\",\n  \"phoneNumber\": \"09171234567\",\n  \"password\": \"MyP@ssw0rd!\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Returns 409 if run twice - that is expected."
           },
+          "response": []
+        },
+        {
+          "name": "A2 Login - Passenger",
           "event": [
             {
               "listen": "test",
@@ -203,11 +172,11 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "A2 Login - wrong password (401)",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -215,6 +184,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan@email.com\",\n  \"password\": \"MyP@ssw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/auth/login",
               "host": [
@@ -224,20 +202,12 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"juan@email.com\",\n  \"password\": \"WrongP@ss1\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "A2 Login - wrong password (401)",
           "event": [
             {
               "listen": "test",
@@ -248,11 +218,11 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "A3 Refresh token",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -260,6 +230,61 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan@email.com\",\n  \"password\": \"WrongP@ss1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A3 Refresh token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/auth/refresh",
               "host": [
@@ -269,20 +294,12 @@
                 "auth",
                 "refresh"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"refreshToken\": {{refreshToken}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "A5 Me",
           "event": [
             {
               "listen": "test",
@@ -293,23 +310,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "A5 Me",
+          ],
           "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/auth/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "me"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -319,23 +321,7 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Protected route WITHOUT token (401)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -347,11 +333,12 @@
                 "auth",
                 "me"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
+          "response": []
+        },
+        {
+          "name": "Protected route WITHOUT token (401)",
           "event": [
             {
               "listen": "test",
@@ -362,7 +349,25 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -371,43 +376,6 @@
       "item": [
         {
           "name": "3 Create route (Create)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/routes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "routes"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"origin\": \"Manila\",\n  \"destination\": \"Vigan\",\n  \"distanceKm\": 408.0,\n  \"baseFare\": 750.0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -419,11 +387,63 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"Manila\",\n  \"destination\": \"Vigan\",\n  \"distanceKm\": 408.0,\n  \"baseFare\": 750.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/routes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "1 List routes (Read)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -444,11 +464,12 @@
                   "value": "10"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
+          "response": []
+        },
+        {
+          "name": "2 Get one route (Read)",
           "event": [
             {
               "listen": "test",
@@ -459,11 +480,11 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "2 Get one route (Read)",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -475,11 +496,12 @@
                 "routes",
                 "{{routeId}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
+          "response": []
+        },
+        {
+          "name": "4 Update route fare (Update)",
           "event": [
             {
               "listen": "test",
@@ -490,28 +512,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "4 Update route fare (Update)",
+          ],
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/routes/{{routeId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "routes",
-                "{{routeId}}"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -522,6 +524,13 @@
                 }
               ]
             },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"baseFare\": 600.0\n}",
@@ -530,59 +539,22 @@
                   "language": "json"
                 }
               }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "3 Create route as passenger (403)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            },
             "url": {
-              "raw": "{{baseUrl}}/routes",
+              "raw": "{{baseUrl}}/routes/{{routeId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "routes"
+                "routes",
+                "{{routeId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"origin\": \"A\",\n  \"destination\": \"B\",\n  \"distanceKm\": 10,\n  \"baseFare\": 50\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "3 Create route as passenger (403)",
           "event": [
             {
               "listen": "test",
@@ -593,11 +565,18 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "3 Create route invalid (400)",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [
               {
@@ -605,6 +584,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"A\",\n  \"destination\": \"B\",\n  \"distanceKm\": 10,\n  \"baseFare\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/routes",
               "host": [
@@ -613,27 +601,12 @@
               "path": [
                 "routes"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"origin\": \"A\",\n  \"destination\": \"B\",\n  \"distanceKm\": 0,\n  \"baseFare\": 50\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "3 Create route invalid (400)",
           "event": [
             {
               "listen": "test",
@@ -644,11 +617,63 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"A\",\n  \"destination\": \"B\",\n  \"distanceKm\": 0,\n  \"baseFare\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/routes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "2 Get missing route (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -660,22 +685,9 @@
                 "routes",
                 "99999"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 404', function () { pm.response.to.have.status(404); });"
-                ]
-              }
-            }
-          ]
+          "response": []
         }
       ]
     },
@@ -684,7 +696,28 @@
       "item": [
         {
           "name": "(extra) Create bus + seats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });\npm.collectionVariables.set('busId', pm.response.json().busId);"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [
               {
@@ -692,6 +725,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plateNumber\": \"TST{{$randomInt}}\",\n  \"busType\": \"Aircon\",\n  \"seatCapacity\": 8,\n  \"operatorName\": \"Victory Liner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/buses",
               "host": [
@@ -701,79 +743,12 @@
                 "buses"
               ]
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"plateNumber\": \"ABC1234\",\n  \"busType\": \"Aircon\",\n  \"seatCapacity\": 8,\n  \"operatorName\": \"Victory Liner\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "description": "Admin setup endpoint. Also generates the bus seats."
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
-                  "pm.collectionVariables.set('busId', pm.response.json().busId);"
-                ]
-              }
-            }
-          ]
+          "response": []
         },
         {
           "name": "6 Create schedule",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/schedules",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "schedules"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"routeId\": {{routeId}},\n  \"busId\": {{busId}},\n  \"departureDateTime\": \"2026-12-20T08:00:00Z\",\n  \"arrivalDateTime\": \"2026-12-20T14:00:00Z\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -785,27 +760,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "6 Create overlapping schedule (409)",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/schedules",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "schedules"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -816,16 +772,36 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"routeId\": {{routeId}},\n  \"busId\": {{busId}},\n  \"departureDateTime\": \"2026-12-20T09:00:00Z\",\n  \"arrivalDateTime\": \"2026-12-20T15:00:00Z\"\n}",
+              "raw": "{\n  \"routeId\": {{routeId}},\n  \"busId\": {{busId}},\n  \"departureDateTime\": \"2026-12-20T08:00:00Z\",\n  \"arrivalDateTime\": \"2026-12-20T14:00:00Z\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schedules"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "6 Create overlapping schedule (409)",
           "event": [
             {
               "listen": "test",
@@ -836,11 +812,63 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeId\": {{routeId}},\n  \"busId\": {{busId}},\n  \"departureDateTime\": \"2026-12-20T09:00:00Z\",\n  \"arrivalDateTime\": \"2026-12-20T15:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schedules"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "5 Search schedules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -865,26 +893,27 @@
                   "value": "2026-12-20"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
+          "response": []
+        },
+        {
+          "name": "5 Search - bad date (400)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "5 Search - bad date (400)",
+          ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -901,26 +930,35 @@
                   "value": "20-12-2026"
                 }
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
           },
+          "response": []
+        },
+        {
+          "name": "7 Seats of a trip",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });"
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('seatId', pm.response.json().data[0].seatId);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "7 Seats of a trip",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -933,7 +971,24 @@
                 "{{scheduleId}}",
                 "seats"
               ]
-            },
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8 Get bus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -943,24 +998,7 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('seatId', pm.response.json().data[0].seatId);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "8 Get bus",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -972,18 +1010,12 @@
                 "buses",
                 "{{busId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "9 Update bus GPS (Operator)",
           "event": [
             {
               "listen": "test",
@@ -994,28 +1026,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "9 Update bus GPS (Operator)",
+          ],
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/buses/{{busId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "buses",
-                "{{busId}}"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1026,6 +1038,13 @@
                 }
               ]
             },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"currentLatitude\": 16.4023,\n  \"currentLongitude\": 120.596\n}",
@@ -1034,30 +1053,7 @@
                   "language": "json"
                 }
               }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "9 Update bus GPS as passenger (403)",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            },
             "url": {
               "raw": "{{baseUrl}}/buses/{{busId}}",
               "host": [
@@ -1067,27 +1063,12 @@
                 "buses",
                 "{{busId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"currentLatitude\": 16.4023,\n  \"currentLongitude\": 120.596\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "9 Update bus GPS as passenger (403)",
           "event": [
             {
               "listen": "test",
@@ -1098,32 +1079,8 @@
                 ]
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "4. Tickets and Payments",
-      "item": [
-        {
-          "name": "10 Book seat",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/tickets",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "tickets"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1134,16 +1091,42 @@
                 }
               ]
             },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"scheduleId\": {{scheduleId}},\n  \"seatId\": {{seatId}}\n}",
+              "raw": "{\n  \"currentLatitude\": 16.4023,\n  \"currentLongitude\": 120.596\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/buses/{{busId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buses",
+                "{{busId}}"
+              ]
             }
           },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Tickets and Payments",
+      "item": [
+        {
+          "name": "10 Book seat",
           "event": [
             {
               "listen": "test",
@@ -1156,27 +1139,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "10 Book same seat again (409)",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/tickets",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "tickets"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1187,6 +1151,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"scheduleId\": {{scheduleId}},\n  \"seatId\": {{seatId}}\n}",
@@ -1195,8 +1166,21 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tickets"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "10 Book same seat again (409)",
           "event": [
             {
               "listen": "test",
@@ -1207,11 +1191,70 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scheduleId\": {{scheduleId}},\n  \"seatId\": {{seatId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tickets"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "11 My tickets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1232,48 +1275,12 @@
                   "value": "10"
                 }
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
+          "response": []
         },
         {
           "name": "11 Tickets without token (401)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/tickets",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "tickets"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -1284,47 +1291,27 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "13 Pay for ticket",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
             "url": {
-              "raw": "{{baseUrl}}/payments",
+              "raw": "{{baseUrl}}/tickets",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "payments"
+                "tickets"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ticketId\": {{ticketId}},\n  \"amount\": {{fareAmount}},\n  \"paymentMethod\": \"GCash\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "13 Pay for ticket",
           "event": [
             {
               "listen": "test",
@@ -1336,27 +1323,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "13 Pay again (409)",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/payments",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "payments"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1367,6 +1335,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"ticketId\": {{ticketId}},\n  \"amount\": {{fareAmount}},\n  \"paymentMethod\": \"GCash\"\n}",
@@ -1375,8 +1350,21 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "13 Pay again (409)",
           "event": [
             {
               "listen": "test",
@@ -1387,11 +1375,70 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketId\": {{ticketId}},\n  \"amount\": {{fareAmount}},\n  \"paymentMethod\": \"GCash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "14 Get payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1403,18 +1450,12 @@
                 "payments",
                 "{{paymentId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "12 Operator marks ticket Used",
           "event": [
             {
               "listen": "test",
@@ -1425,28 +1466,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "12 Operator marks ticket Used",
+          ],
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/tickets/{{ticketId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "tickets",
-                "{{ticketId}}"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1457,6 +1478,13 @@
                 }
               ]
             },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"ticketStatus\": \"Used\"\n}",
@@ -1465,30 +1493,7 @@
                   "language": "json"
                 }
               }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "12 Passenger cancels a Used ticket (400)",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            },
             "url": {
               "raw": "{{baseUrl}}/tickets/{{ticketId}}",
               "host": [
@@ -1498,27 +1503,12 @@
                 "tickets",
                 "{{ticketId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ticketStatus\": \"Cancelled\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
+          "response": []
+        },
+        {
+          "name": "12 Passenger cancels a Used ticket (400)",
           "event": [
             {
               "listen": "test",
@@ -1529,7 +1519,46 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketStatus\": \"Cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tickets/{{ticketId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tickets",
+                "{{ticketId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1538,7 +1567,28 @@
       "item": [
         {
           "name": "15 Get own profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1550,7 +1600,24 @@
                 "passengers",
                 "{{passengerId}}"
               ]
-            },
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 Get another profile (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('403 unless this is your own id', function(){ pm.expect([200,403]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1560,23 +1627,7 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "15 Get another profile (403)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1588,56 +1639,12 @@
                 "passengers",
                 "1"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('403 unless this is your own id', function(){ pm.expect([200,403]).to.include(pm.response.code); });"
-                ]
-              }
-            }
-          ]
+          "response": []
         },
         {
           "name": "16 Delete passenger as passenger (403)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/passengers/{{passengerId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "passengers",
-                "{{passengerId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{passengerToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -1648,11 +1655,18 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "16 Delete passenger (Admin)",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{passengerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -1664,18 +1678,12 @@
                 "passengers",
                 "{{passengerId}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "16 Delete passenger (Admin)",
           "event": [
             {
               "listen": "test",
@@ -1686,7 +1694,32 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/passengers/{{passengerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "passengers",
+                "{{passengerId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1695,7 +1728,28 @@
       "item": [
         {
           "name": "A4 Logout (run before the passenger is deleted if you need it)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "url": {
@@ -1707,31 +1761,65 @@
                 "auth",
                 "logout"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
             }
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 204', function () { pm.response.to.have.status(204); });"
-                ]
-              }
-            }
-          ]
+          "response": []
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "operatorToken",
+      "value": ""
+    },
+    {
+      "key": "passengerId",
+      "value": ""
+    },
+    {
+      "key": "passengerToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "routeId",
+      "value": ""
+    },
+    {
+      "key": "busId",
+      "value": ""
+    },
+    {
+      "key": "scheduleId",
+      "value": ""
+    },
+    {
+      "key": "seatId",
+      "value": ""
+    },
+    {
+      "key": "ticketId",
+      "value": ""
+    },
+    {
+      "key": "fareAmount",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
     }
   ]
 }
